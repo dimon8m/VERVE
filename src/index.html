@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VERVE — Живой поток и споры</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400..700&display=swap&subset=cyrillic" rel="stylesheet" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <button class="brand" id="resetHome" title="На главную">
+        <span class="brand-mark">V</span>
+        <span class="brand-word">VERVE</span>
+      </button>
+
+      <div class="search-wrap">
+        <span class="search-prefix">/</span>
+        <input id="searchInput" class="search-input" type="search" placeholder="Поиск по веткам и людям (/)" aria-label="Поиск по веткам и людям" />
+        <span class="search-kbd">/</span>
+      </div>
+
+      <div class="bell-wrap"><button class="bell" id="bellBtn" aria-label="Уведомления">🔔<i id="bellN">3</i></button><div class="bell-pop" id="bellPop"></div></div>
+      <button class="pill-btn" id="openAuthBtn">
+        <span class="av sm" id="topAv">АВ</span>
+        <span id="topUserLabel">Войти / Профиль</span>
+      </button>
+    </header>
+
+    <aside class="rail-left" aria-label="Пространства и динамика">
+      <div class="side-panel">
+        <div class="panel-head">
+          <span>Пространства</span>
+          <span id="spaceTotal">4</span>
+        </div>
+        <div class="space-list" id="spaceList"></div>
+      </div>
+
+      <div class="side-panel">
+        <div class="panel-head">
+          <span>Динамика потока</span>
+        </div>
+        <p class="chaos-desc">Не сглаживаем острые углы и оставляем видимыми столкновения позиций.</p>
+
+        <div class="toggle-card">
+          <div class="toggle-top">
+            <span class="toggle-name">Турбулентность</span>
+            <button class="switch" id="turbulenceToggle" role="switch" aria-checked="false" aria-label="Турбулентность"></button>
+          </div>
+          <span class="toggle-sub">Сортировка по накалу и активности</span>
+        </div>
+
+        <div class="toggle-card">
+          <div class="toggle-top">
+            <span class="toggle-name">Анти-эхокамера</span>
+            <button class="switch" id="antiEchoToggle" role="switch" aria-checked="false" aria-label="Анти-эхокамера"></button>
+          </div>
+          <span class="toggle-sub">Выводит спорящие точки зрения</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <div class="feed-bar">
+        <div class="mode-tabs" role="tablist" aria-label="Режим ленты">
+          <button class="mode-tab" role="tab" aria-selected="true" data-mode="all">Поток</button>
+          <button class="mode-tab" role="tab" aria-selected="false" data-mode="boiling">Точки кипения</button>
+          <button class="mode-tab" role="tab" aria-selected="false" data-mode="forks">Вилки исходов</button>
+          <button class="mode-tab" role="tab" aria-selected="false" data-mode="raw">Сырые мысли</button>
+          <button class="mode-tab reel-icon-tab" role="tab" aria-selected="false" data-mode="reels" aria-label="Вертикальные рилсы" title="Вертикальные рилсы">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+              <line x1="2.5" y1="8.5" x2="21.5" y2="8.5"></line>
+              <line x1="8" y1="2.5" x2="11.5" y2="8.5"></line>
+              <line x1="14" y1="2.5" x2="17.5" y2="8.5"></line>
+              <polygon points="10.5 12.2 15.8 15.3 10.5 18.4"></polygon>
+            </svg>
+          </button>
+        </div>
+
+        <div class="filter-pills" id="filterPills">
+          <button class="f-pill active" data-filter="all">Всё</button>
+          <button class="f-pill" data-filter="code">Код</button>
+          <button class="f-pill" data-filter="saved">Сохранено</button>
+        </div>
+      </div>
+
+      <div class="story-strip" id="storyStrip"></div>
+      <section class="composer" aria-label="Новая запись">
+        <div class="composer-top">
+          <span class="av lg" id="compAv">АВ</span>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;">
+            <div class="composer-meta-line">
+              <div><strong id="compAuthorName">Артём Волков</strong> в <span class="inline-link" id="compSpaceLabel">#весь поток</span></div>
+              <button class="raw-badge-btn" id="rawToggle" type="button">сырая мысль</button>
+            </div>
+            <textarea id="postText" class="composer-ta" maxlength="600" placeholder="Напишите мысль, спорный тезис или короткую заметку..."></textarea>
+            <textarea id="codeInput" class="code-block" style="display:none;min-height:74px;" placeholder="// фрагмент кода или SQL"></textarea>
+          </div>
+        </div>
+        <div class="composer-foot">
+          <div class="composer-tools">
+            <button class="tool-btn" id="toggleCodeBtn" type="button">Код</button>
+            <button class="tool-btn" id="toggleForkBtn" type="button">Вилка</button>
+            <button class="tool-btn" id="micBtn" type="button" style="display:none">🎙 Голос</button>
+          </div>
+          <div class="composer-right">
+            <span class="char-count" id="charCounter">0 / 600</span>
+            <button class="pub-btn" id="publishBtn" type="button" disabled>Опубликовать</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="feed-list" id="feedList"></div>
+    </main>
+
+    <aside class="rail-right" aria-label="ИИ VERVE, эфир, споры и чаты">
+      <section class="side-card">
+        <div class="side-title">
+          <span>ИИ · VERVE</span>
+          <span class="room-sub">разбор</span>
+        </div>
+        <div class="ai-tabs" id="aiTabs">
+          <button class="ai-tab active" data-ai="summary">Сводка</button>
+          <button class="ai-tab" data-ai="counter">Контраргумент</button>
+          <button class="ai-tab" data-ai="fork">Вилка</button>
+        </div>
+        <textarea class="ai-ta" id="aiInput" placeholder="Вставьте тезис или возьмите ветку из потока..."></textarea>
+        <div style="display:flex;gap:6px;">
+          <button class="small-btn" id="aiPullBtn" type="button" style="flex:1;">Взять ветку</button>
+          <button class="small-btn" id="aiRunBtn" type="button" style="flex:1;">Собрать</button>
+        </div>
+        <div class="ai-out" id="aiOutput">Выберите ветку из ленты или напишите тезис — соберу краткую сводку, острый контраргумент или развилку исходов.</div>
+        <button class="small-btn" id="aiToComposerBtn" type="button">В черновик композера</button>
+      </section>
+
+      <section class="side-card">
+        <div class="side-title">
+          <span><span class="live-dot"></span>Ночной эфир</span>
+          <span class="room-sub" id="roomCount">0 в комнате</span>
+        </div>
+        <div class="speakers" id="speakersList"></div>
+        <button class="join-btn" id="joinRoomBtn">Войти к микрофону</button>
+      </section>
+
+      <section class="side-card">
+        <div class="side-title">
+          <span>Эпицентры споров</span>
+        </div>
+        <div id="boilingList"></div>
+      </section>
+
+      <section class="side-card">
+        <div class="side-title">
+          <span>Личные сообщения</span>
+        </div>
+        <div class="dm-tabs" id="dmTabs"></div>
+        <div class="dm-log" id="dmLog"></div>
+        <form class="reply-form" id="dmForm">
+          <input class="reply-input" id="dmInput" type="text" placeholder="Написать..." autocomplete="off" />
+          <button class="small-btn" type="submit">→</button>
+        </form>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="authTitle">Вход в VERVE</h2>
+        <button class="tool-btn" id="closeAuthBtn" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="auth-methods" id="authMethods">
+        <button class="method-btn active" data-method="email">Почта</button>
+        <button class="method-btn" data-method="phone">Телефон</button>
+        <button class="method-btn" data-method="google">Google</button>
+      </div>
+
+      <div id="authStep1">
+        <div class="field-group">
+          <label class="field-label" id="contactLabel" for="contactInput">Эл. почта</label>
+          <input class="field-input" id="contactInput" type="text" placeholder="name@domain.com" />
+        </div>
+        <button class="primary-btn" id="sendCodeBtn" style="margin-top:12px;">Получить код</button>
+      </div>
+
+      <div id="authStep2" style="display:none;">
+        <div class="field-group">
+          <label class="field-label" for="authCodeInput">Код подтверждения (введите 4829)</label>
+          <input class="field-input" id="authCodeInput" type="text" maxlength="6" placeholder="4829" />
+        </div>
+        <button class="primary-btn" id="verifyCodeBtn" style="margin-top:12px;">Подтвердить</button>
+      </div>
+
+      <div id="authStep3" style="display:none;">
+        <div class="field-group">
+          <label class="field-label" for="nameInput">Имя</label>
+          <input class="field-input" id="nameInput" type="text" />
+        </div>
+        <div class="field-group" style="margin-top:10px;">
+          <label class="field-label" for="handleInput">Никнейм</label>
+          <input class="field-input" id="handleInput" type="text" />
+        </div>
+        <button class="primary-btn" id="saveProfileBtn" style="margin-top:14px;">Сохранить профиль</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sv" id="sv"><div class="sv-card"><div class="sv-bars" id="svBars"></div><div class="sv-who" id="svWho"></div><button class="sv-x" id="svX" aria-label="Закрыть">✕</button><div class="sv-body" id="svBody"></div><form class="sv-reply" id="svReply"><input id="svIn" placeholder="Ответить в личку…" autocomplete="off"/><button>→</button></form></div></div>
+  <div class="sv" id="sc"><div class="sc-card"><h3>Новая сторис</h3><textarea id="scText" maxlength="140" placeholder="Тезис или сырая мысль. Исчезнет через 24 часа."></textarea><label class="sc-chk"><input type="checkbox" id="scPoll" checked/> Голосование «согласен / не согласен»</label><div class="sc-row"><button class="small-btn" id="scCancel">Отмена</button><button class="pub-btn" id="scGo">Опубликовать</button></div></div></div>
+  <nav class="bnav" id="bnav"><button data-n="feed">Поток</button><button data-n="reels">Рилсы</button><button data-n="new" class="plus">＋</button><button data-n="story">Сторис</button><button data-n="ai">ИИ</button></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
